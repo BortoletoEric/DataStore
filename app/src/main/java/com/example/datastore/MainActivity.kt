@@ -1,10 +1,14 @@
 package com.example.datastore
 
 import android.os.Bundle
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,6 +19,18 @@ class MainActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        val prefManager = PreferencesManager(this)
+        lifecycleScope.launch {
+            findViewById<TextView>(R.id.textview_one).text = "Salvando valores... "
+            delay(2000)
+            prefManager.save("name", "Eric")
+            val value = prefManager.read("name")
+            findViewById<TextView>(R.id.textview_one).text = "Valor lido: $value"
+            delay(2000)
+            prefManager.remove("name")
+            findViewById<TextView>(R.id.textview_one).text = "Valor removido"
         }
     }
 }
